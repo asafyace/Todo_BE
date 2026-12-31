@@ -57,3 +57,8 @@ dkms.conf
 [Oo]bj/
 *.user
 *.env
+
+# The database
+*.db
+*.db-shm
+*.db-wal
