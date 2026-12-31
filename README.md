@@ -1,10 +1,38 @@
 # Todo API
 
-A small web API for a to do list, in C# with ASP.NET Core, Entity Framework and SQLite. The page for it is [Todo_FE](https://github.com/asafyace/Todo_FE).
+A small web API for a to do list, written in October 2021 and repaired in December 2026. Its page is [Todo_FE](https://github.com/asafyace/Todo_FE).
 
-I wrote it in October 2021. In December 2026 it was repaired, because it could only run on my old computer.
+It is a compact example to learn from: five calls, tests over real HTTP, and a list of what was wrong in 2021.
 
-## Try it
+## ✨ Technologies
+
+- `C#`
+- `ASP.NET Core (.NET 10)`
+- `Entity Framework Core`
+- `SQLite`
+- `Swagger`
+- `GitHub Actions`
+
+## 🚀 Features
+
+- Add, read, change and delete todos
+- The database chooses the id
+- A clear 404 or 400 instead of an error 500
+- Try every call in the browser at `/swagger`
+
+## 📍 The Process
+
+I wrote it in 2021, and it could only run on the computer I had then. Claude did the repair in December 2026 and wrote the tests. The 2021 version is in the [history](https://github.com/asafyace/Todo_BE/commits/main).
+
+| Then | Now |
+|---|---|
+| The database had to be in `D:\DB` | It's a file next to the program, and a setting |
+| The caller could choose the id, and a used one ended in an error 500 | The database chooses |
+| Changing a todo that isn't there ended in an error 500 | 404, like every other call |
+| An empty title was saved | 400 |
+| .NET 5, without updates since 2022 | .NET 10 |
+
+## 🚦 Running the Project
 
 You need the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
@@ -22,16 +50,6 @@ Then open http://localhost:5000/swagger and try the calls there.
 | `POST /api/todo` | A new one, `{ "title": "Buy milk" }` |
 | `PUT /api/todo/5` | Changes the title or `completed` |
 | `DELETE /api/todo/5` | Deletes it |
-
-## What was wrong in 2021
-
-| Then | Now |
-|---|---|
-| The database had to be in `D:\DB` | It's a file next to the program, and a setting |
-| The caller could choose the id, and a used one ended in an error 500 | The database chooses |
-| Changing a todo that isn't there ended in an error 500 | 404, like every other call |
-| An empty title was saved | 400 |
-| .NET 5, without updates since 2022 | .NET 10 |
 
 ## Tests
 
